@@ -1,0 +1,83 @@
+<odoo>
+
+    <record id="view_academy_course_list" model="ir.ui.view">
+        <field name="name">academy.course.list</field>
+        <field name="model">academy.course</field>
+        <field name="arch" type="xml">
+            <list decoration-info="category == 'online'">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="duration"/>
+                <field name="max_students"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_academy_course_form" model="ir.ui.view">
+        <field name="name">academy.course.form</field>
+        <field name="model">academy.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="category"/>
+                        <field name="duration"/>
+                        <field name="max_students"/>
+                    </group>
+                    <group string="Enrollments">
+                        <field name="enrollment_ids">
+                            <list>
+                                <field name="student_name"/>
+                                <field name="enrollment_date"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_academy_course_search" model="ir.ui.view">
+        <field name="name">academy.course.search</field>
+        <field name="model">academy.course</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Online"
+                        domain="[('category','=','online')]"/>
+                <group expand="1" string="Group By">
+                    <filter string="Category"
+                            context="{'group_by':'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_academy_enrollment_calendar" model="ir.ui.view">
+        <field name="name">academy.enrollment.calendar</field>
+        <field name="model">academy.enrollment</field>
+        <field name="arch" type="xml">
+            <calendar date_start="enrollment_date"
+                      color="course_id"
+                      mode="month">
+                <field name="student_name"/>
+                <field name="course_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_academy_enrollment" model="ir.actions.act_window">
+        <field name="name">Enrollments</field>
+        <field name="res_model">academy.enrollment</field>
+        <field name="view_mode">list,form,calendar</field>
+    </record>
+
+    <menuitem id="menu_academy_root" name="Academy"/>
+    <menuitem id="menu_academy_enrollment"
+              name="Enrollments"
+              parent="menu_academy_root"
+              action="action_academy_enrollment"/>
+
+</odoo>
